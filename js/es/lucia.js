@@ -102,8 +102,8 @@
     rolar();
   }
 
-  // Os dois botões para falar com a equipe: WhatsApp e e-mail, os dois com a
-  // mensagem JÁ ESCRITA (o resumo que a Lucía fez, quando ela passou o caso).
+  // O botão para falar com a equipe: o e-mail (o WhatsApp saiu em 05/12/2026),
+  // com a mensagem JÁ ESCRITA (o resumo que a Lucía fez, quando ela passou o caso).
   // Sem serviço de e-mail (decisão do Arthur, 13/11): quem envia é o celular
   // dela. E o e-mail nunca sai vazio, porque o corpo já vem preenchido.
   function botoesEquipe(textoPronto) {
@@ -111,15 +111,8 @@
     const texto = textoPronto || `Hola, soy ${quem || 'clienta de 7 Amenes de la Madrugada'}. Estaba hablando con Lucía en la app y necesito ayuda del equipo.`;
     const aviso = document.createElement('p');
     aviso.className = 'lucia-aviso-equipe';
-    aviso.textContent = 'Toca uno de los botones para enviar tu mensaje al equipo. Ya está escrito.';
+    aviso.textContent = 'Toca el botón para enviar tu mensaje al equipo por correo. Ya está escrito.';
     lista.appendChild(aviso);
-    const zap = document.createElement('a');
-    zap.className = 'lucia-whatsapp';
-    zap.href = CFG.whatsapp ? CFG.whatsapp(texto) : '#';
-    zap.target = '_blank';
-    zap.rel = 'noopener';
-    zap.textContent = 'Enviar por WhatsApp';
-    lista.appendChild(zap);
     const correo = document.createElement('a');
     correo.className = 'lucia-correo';
     correo.href = `mailto:${CFG.correo || 'soporte@pkscale.com'}?subject=${encodeURIComponent('Ayuda - 7 Amenes de la Madrugada (Lucía)')}&body=${encodeURIComponent(texto)}`;
@@ -183,7 +176,7 @@
   }
 
   // ------------------------------------------------------- a conversa
-  const FORA = 'Ahora mismo no puedo responder por aquí 🙏. Escríbenos por WhatsApp o por correo, con los botones de abajo, y una persona del equipo te ayuda.';
+  const FORA = 'Ahora mismo no puedo responder por aquí 🙏. Escríbenos por correo, con el botón de abajo, y una persona del equipo te ayuda.';
   const SEM_INTERNET = 'No pude enviar tu mensaje. Revisa tu internet y vuelve a intentarlo 🙏';
 
   async function mandar(texto) {

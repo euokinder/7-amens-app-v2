@@ -4,7 +4,6 @@
   // A Terceira Madrugada e a unica que conclui pela contribuicao, nao pelo
   // botao. Ver o bloco de doacao em dia.html e a decisao de 22/09/2026.
   const CHAVE_DIA_03 = 'principal:3';
-  const AJUDA = 'https://wa.me/5588994432257?text=Preciso%20de%20ajuda%20para%20entrar%20no%20app%207%20Am%C3%A9ns.';
   const readToken = () => { try { return localStorage.getItem(storageKey) || ''; } catch { return ''; } };
   let token = readToken();
   let state = null;
@@ -510,16 +509,12 @@
     const titulo = node('h1', 'title', 'A Oração de Cura de São Rafael Arcanjo');
     titulo.style.fontSize = '22px';
     const bloco = node('div', 'heading-block');
-    bloco.append(titulo, node('p', 'subtext', 'Este vídeo é para quem comprou na Live do Arcanjo São Rafael, e ele ainda não aparece no seu acesso. Se você já comprou, fale com a nossa equipe que a gente resolve.'));
-    const ajuda = node('a', 'member-button', 'Falar com a equipe');
-    ajuda.href = 'https://wa.me/5588994432257?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20app%207%20Am%C3%A9ns%20da%20Madrugada';
-    ajuda.target = '_blank';
-    ajuda.rel = 'noopener';
-    ajuda.style.textAlign = 'center';
-    const voltar = node('a', 'member-gate-help', 'Voltar para o início');
+    bloco.append(titulo, node('p', 'subtext', 'Este vídeo é para quem comprou na Live do Arcanjo São Rafael, e ele ainda não aparece no seu acesso. Se você já comprou, confira se entrou com o mesmo e-mail da compra.'));
+    // O "Falar com a equipe" (WhatsApp de suporte) saiu em 05/12/2026.
+    const voltar = node('a', 'member-button', 'Voltar para o início');
     voltar.href = 'index.html';
     voltar.style.textAlign = 'center';
-    content.replaceChildren(bloco, ajuda, voltar);
+    content.replaceChildren(bloco, voltar);
     return true;
   }
   // AS 3 MADRUGADAS — o que a cliente recebe com o tres_madrugadas
@@ -560,16 +555,12 @@
     const titulo = node('h1', 'title', 'As 3 Madrugadas');
     titulo.style.fontSize = '22px';
     const bloco = node('div', 'heading-block');
-    bloco.append(titulo, node('p', 'subtext', 'As 3 Madrugadas são para quem comprou no fim da Sétima Madrugada, e elas ainda não aparecem no seu acesso. Se você já comprou, fale com a nossa equipe que a gente resolve.'));
-    const ajuda = node('a', 'member-button', 'Falar com a equipe');
-    ajuda.href = 'https://wa.me/5588994432257?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20app%207%20Am%C3%A9ns%20da%20Madrugada';
-    ajuda.target = '_blank';
-    ajuda.rel = 'noopener';
-    ajuda.style.textAlign = 'center';
-    const voltar = node('a', 'member-gate-help', 'Voltar para o início');
+    bloco.append(titulo, node('p', 'subtext', 'As 3 Madrugadas são para quem comprou no fim da Sétima Madrugada, e elas ainda não aparecem no seu acesso. Se você já comprou, confira se entrou com o mesmo e-mail da compra.'));
+    // O "Falar com a equipe" (WhatsApp de suporte) saiu em 05/12/2026.
+    const voltar = node('a', 'member-button', 'Voltar para o início');
     voltar.href = 'index.html';
     voltar.style.textAlign = 'center';
-    content.replaceChildren(bloco, ajuda, voltar);
+    content.replaceChildren(bloco, voltar);
     return true;
   }
   // A NOVENA DOS 5 NOMES — o que a cliente recebe com o novena_5_nomes
@@ -632,17 +623,13 @@
     const titulo = node('h1', 'title', 'Novena dos 5 Nomes');
     titulo.style.fontSize = '22px';
     const bloco = node('div', 'heading-block');
-    bloco.append(titulo, node('p', 'subtext', 'A Novena dos 5 Nomes ainda não aparece no seu acesso. Se você já comprou, fale com a nossa equipe que a gente resolve.'));
+    bloco.append(titulo, node('p', 'subtext', 'A Novena dos 5 Nomes ainda não aparece no seu acesso. Se você já comprou, confira se entrou com o mesmo e-mail da compra.'));
     bloco.querySelector('.subtext').style.fontSize = '17px';
-    const ajuda = node('a', 'member-button', 'Falar com a equipe');
-    ajuda.href = 'https://wa.me/5588994432257?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20a%20Novena%20dos%205%20Nomes';
-    ajuda.target = '_blank';
-    ajuda.rel = 'noopener';
-    ajuda.style.textAlign = 'center';
+    // O "Falar com a equipe" (WhatsApp de suporte) saiu em 05/12/2026.
     const voltar = node('a', 'member-gate-help', 'Voltar para o início');
     voltar.href = 'index.html';
     voltar.style.textAlign = 'center';
-    const saidas = [bloco, ajuda];
+    const saidas = [bloco];
     // Quem tem o UP01 antigo não recebe o convite de compra (regra do card).
     if (!temArcanjosAvulso()) {
       const conhecer = node('a', 'member-gate-help', 'Conhecer a Novena dos 5 Nomes');
@@ -881,7 +868,6 @@
       if (gate) gate.replaceChildren(
         node('p', '', error.message || 'Nosso sistema está instável neste momento. Já estamos vendo isso.'),
         (() => { const b = node('button', 'member-button', 'Tentar novamente'); b.onclick = refresh; return b; })(),
-        (() => { const a = node('a', 'member-gate-help', 'Falar com a gente no WhatsApp'); a.href = AJUDA; a.target = '_blank'; a.rel = 'noopener'; return a; })(),
       );
       const status = document.querySelector('.member-sync'); if (status) status.textContent = 'Sem conexão. Seus acessos serão atualizados ao reconectar.';
     } finally { refreshing = false; }
@@ -901,7 +887,6 @@
     const texto = document.getElementById('entrar-texto');
     const saidas = document.getElementById('entrar-saidas');
     const tentar = document.getElementById('entrar-tentar');
-    const whatsapp = document.getElementById('entrar-whatsapp');
     let codigo = '';
     try { codigo = decodeURIComponent(location.hash.slice(1)).trim(); } catch {}
     const falhou = (mensagem, podeTentarDeNovo) => {
@@ -909,12 +894,14 @@
       texto.textContent = mensagem;
       tentar.hidden = !podeTentarDeNovo;
       // Um botão dourado por vez: quando dá para tentar de novo, ele é o
-      // primeiro caminho, e o WhatsApp fica como segunda opção.
-      whatsapp.classList.toggle('secondary', podeTentarDeNovo);
+      // primeiro caminho, e o "Entrar com meu e-mail" fica como segunda opção.
+      // (O WhatsApp de suporte saiu em 05/12/2026.)
+      const comEmail = saidas.querySelector('a[href="login.html"]');
+      if (comEmail) comEmail.classList.toggle('secondary', podeTentarDeNovo);
       saidas.hidden = false;
     };
     tentar.onclick = () => { location.reload(); };
-    if (!codigo) return falhou('Este link está incompleto. Peça um link novo para a gente no WhatsApp.', false);
+    if (!codigo) return falhou('Este link está incompleto. Entre com o seu e-mail, no botão abaixo.', false);
     try {
       const data = await api('entry', { code: codigo });
       remember(data.token);
@@ -924,7 +911,14 @@
     } catch (erro) {
       // Sem status, a chamada nem chegou: internet fraca ou sistema fora.
       // Aí vale tentar de novo. Com status, o servidor já disse o que houve.
-      falhou(erro.status ? erro.message : 'Não conseguimos abrir agora. Confira se a internet está ligada e toque em "Tentar de novo".', !erro.status || erro.status >= 429);
+      // As três respostas da member-api ainda mandam "pedir no WhatsApp", que
+      // saiu do app em 05/12/2026: aqui elas viram textos sem o WhatsApp.
+      const semWhatsapp = {
+        400: 'Este link está incompleto. Entre com o seu e-mail, no botão abaixo.',
+        404: 'Este link não funciona mais. Entre com o seu e-mail, no botão abaixo.',
+        403: 'Seu acesso não está ativo no momento.',
+      };
+      falhou(erro.status ? (semWhatsapp[erro.status] || erro.message) : 'Não conseguimos abrir agora. Confira se a internet está ligada e toque em "Tentar de novo".', !erro.status || erro.status >= 429);
     }
   }
   document.addEventListener('DOMContentLoaded', () => {
@@ -937,7 +931,7 @@
         event.preventDefault(); const button = form.querySelector('button'); button.disabled = true; button.textContent = 'Entrando…'; error.textContent = '';
         try { const data = await api('login', { email: form.email.value }); remember(data.token); location.replace(returnPath()); }
         // Sem status, o problema é nosso ou do caminho — não da internet dela.
-        catch (err) { error.textContent = err.status ? err.message : 'Não conseguimos abrir seu acesso agora. Tente de novo em instantes, ou fale com a gente no WhatsApp.'; }
+        catch (err) { error.textContent = err.status ? err.message : 'Não conseguimos abrir seu acesso agora. Tente de novo em instantes.'; }
         finally { button.disabled = false; button.textContent = 'Entrar nas minhas orações'; }
       });
       // A tela de recuperação por CPF (js/recuperar.js) precisa falar com a
@@ -1008,8 +1002,7 @@
       if (!gate || gate.dataset.esgotado) return;
       gate.dataset.esgotado = '1';
       gate.append(
-        node('p', '', 'Está demorando mais que o normal. Se não abrir, fale com a gente.'),
-        (() => { const a = node('a', 'member-gate-help', 'Falar com a gente no WhatsApp'); a.href = AJUDA; a.target = '_blank'; a.rel = 'noopener'; return a; })(),
+        node('p', '', 'Está demorando mais que o normal. Confira a internet e abra o app de novo.'),
       );
     }, 12000);
     refresh();

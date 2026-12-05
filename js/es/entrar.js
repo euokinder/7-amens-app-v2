@@ -15,7 +15,7 @@
 (function () {
   const pasos = Array.from(document.querySelectorAll('[data-paso]'));
   const porId = id => document.getElementById(id);
-  const SOPORTE = `Escríbenos por WhatsApp (${window.AMENES_CONFIG.whatsappEscrito}) o a ${window.AMENES_CONFIG.correo} y te ayudamos hoy mismo.`;
+  const SOPORTE = `Escríbenos a ${window.AMENES_CONFIG.correo} y te ayudamos hoy mismo.`;
   const conLetras = texto => /[A-Za-zÀ-ÿ]{2,}/.test(texto);
   const limpo = texto => String(texto || '').replace(/\s+/g, ' ').trim();
 
@@ -64,19 +64,18 @@
   });
   document.querySelectorAll('[data-ir]').forEach(boton => boton.addEventListener('click', () => abrir(boton.dataset.ir)));
 
-  // O WhatsApp do suporte (10/11/2026), com a mensagem já escrita com o que
-  // ela contou até aqui: a equipe já sabe quem é e o que ela tentou. O link é
-  // refeito no toque, porque o nome e o e-mail chegam depois de a página abrir.
-  const botonWhatsapp = porId('boton-whatsapp');
-  porId('whatsapp-escrito').textContent = window.AMENES_CONFIG.whatsappEscrito;
+  // O e-mail do suporte (era WhatsApp até 05/12/2026), com a mensagem já
+  // escrita com o que ela contou até aqui: a equipe já sabe quem é e o que ela
+  // tentou. O link é refeito no toque, porque o nome e o e-mail chegam depois.
+  const botonCorreo = porId('boton-correo');
   function mensajeDeAyuda() {
     const partes = ['Hola, necesito ayuda para entrar a mi app 7 Amenes de la Madrugada.'];
     if (ella.nombre) partes.push(`Me llamo ${ella.nombre}.`);
     if (ella.correos.length) partes.push(`Probé con el correo ${ella.correos[ella.correos.length - 1]}.`);
     return partes.join(' ');
   }
-  botonWhatsapp.href = window.AMENES_CONFIG.whatsapp(mensajeDeAyuda());
-  botonWhatsapp.addEventListener('click', () => { botonWhatsapp.href = window.AMENES_CONFIG.whatsapp(mensajeDeAyuda()); });
+  botonCorreo.href = window.AMENES_CONFIG.escribir(mensajeDeAyuda());
+  botonCorreo.addEventListener('click', () => { botonCorreo.href = window.AMENES_CONFIG.escribir(mensajeDeAyuda()); });
 
   // ------------------------------------------------------- 1. o e-mail
   const form = porId('form-entrar');

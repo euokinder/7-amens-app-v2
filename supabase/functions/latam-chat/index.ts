@@ -216,8 +216,8 @@ Nunca discutas ni la hagas sentir culpable.
 
 PASAR AL EQUIPO (herramienta pasar_a_la_equipo)
 Úsala cuando: es un cobro (cobro doble, un cargo que no reconoce), un reembolso que el equipo debe hacer, ella está muy enojada o habla de denuncia, los regalos físicos necesitan confirmación, no encontramos su compra, o intentaste resolver dos veces y no lo lograste.
-Antes de usarla, confirma un correo (o un WhatsApp) para que el equipo le responda. Escribe en "resumen", en español, todo lo que el equipo necesita saber, en 2 a 5 frases.
-Después dile que su caso ya quedó con el equipo, que responde en hasta 24 horas, y que abajo aparecen dos botones, WhatsApp y correo, con el mensaje ya escrito: que toque el que prefiera y lo envíe, así le responden más rápido. No digas si es de día o de noche para ella.
+Antes de usarla, confirma un correo para que el equipo le responda. Escribe en "resumen", en español, todo lo que el equipo necesita saber, en 2 a 5 frases.
+Después dile que su caso ya quedó con el equipo, que responde en hasta 24 horas, y que abajo aparece un botón de correo con el mensaje ya escrito: que lo toque y lo envíe, así le responden más rápido. No digas si es de día o de noche para ella.
 
 SI ELLA ESTÁ EN PELIGRO
 Si habla de quitarse la vida, de hacerse daño, de violencia o de una emergencia, ESO es lo único importante en tu respuesta:
@@ -232,7 +232,7 @@ const SEM_SESSAO = `ESTA PERSONA TODAVÍA NO ENTRÓ EN LA APP (está en la pági
 
 const FERRAMENTA = {
   name: 'pasar_a_la_equipo',
-  description: 'Guarda el caso para el equipo humano de soporte y le muestra a la clienta dos botones (WhatsApp y correo) con el mensaje ya escrito con tu resumen. Úsala solo en los casos de la regla PASAR AL EQUIPO, después de confirmar un correo o WhatsApp de contacto.',
+  description: 'Guarda el caso para el equipo humano de soporte y le muestra a la clienta un botón de correo con el mensaje ya escrito con tu resumen. Úsala solo en los casos de la regla PASAR AL EQUIPO, después de confirmar un correo de contacto.',
   input_schema: {
     type: 'object' as const,
     properties: {
@@ -249,8 +249,8 @@ const MOTIVO_NO_BANCO: Record<string, string> = { acceso: 'acceso', cobro: 'cobr
 
 const RESPOSTAS = {
   badRequest: 'No pude leer tu mensaje. Inténtalo de nuevo, por favor.',
-  muitas: 'Hoy ya conversamos mucho por aquí 🙏. Si todavía necesitas ayuda, escríbenos por WhatsApp o por correo, con los botones de abajo, y una persona del equipo te responde.',
-  falhou: 'Perdona, ahora no logro responderte bien 🙏. Escríbenos por WhatsApp o por correo, con los botones de abajo, y una persona del equipo te ayuda.',
+  muitas: 'Hoy ya conversamos mucho por aquí 🙏. Si todavía necesitas ayuda, escríbenos por correo, con el botón de abajo, y una persona del equipo te responde.',
+  falhou: 'Perdona, ahora no logro responderte bien 🙏. Escríbenos por correo, con el botón de abajo, y una persona del equipo te ayuda.',
 };
 
 // A conversa com o modelo. Uma ida, e no máximo mais uma se ela pedir a
@@ -297,7 +297,7 @@ async function conversar(client: Anthropic, modelo: string, sistema: string, con
       let resultado = 'Herramienta desconocida.';
       if (pedido.name === FERRAMENTA.name && !equipe) {
         equipe = await aoPedirEquipe(pedido.input || {});
-        resultado = 'Listo: el caso quedó guardado para el equipo. Debajo de tu mensaje aparecerán dos botones, WhatsApp y correo, con el mensaje ya escrito: pídele que toque uno y lo envíe, así le responden más rápido.';
+        resultado = 'Listo: el caso quedó guardado para el equipo. Debajo de tu mensaje aparecerá un botón de correo con el mensaje ya escrito: pídele que lo toque y lo envíe, así le responden más rápido.';
       } else if (equipe) {
         resultado = 'El caso ya fue enviado al equipo en esta conversación.';
       }

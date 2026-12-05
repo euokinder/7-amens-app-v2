@@ -3,7 +3,7 @@
 // js/es/cantico-lista.js: foto grande, número e botão de tocar. As três
 // sempre abertas (o rito é por nome). Arquivo só da LATAM.
 (async function () {
-  document.getElementById('ayuda-portao').href = window.AMENES_CONFIG.whatsapp('Hola, no puedo abrir Las 3 Madrugadas en mi app.');
+  document.getElementById('ayuda-portao').href = window.AMENES_CONFIG.escribir('Hola, no puedo abrir Las 3 Madrugadas en mi app.');
   const OVERLAY = 'linear-gradient(to top, oklch(0.06 0.01 40 / 0.35) 0%, transparent 45%)';
   const playIcon = '<svg width="26" height="26" viewBox="0 0 24 24" fill="var(--dark-on-accent)"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>';
 
