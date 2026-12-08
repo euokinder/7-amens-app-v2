@@ -109,16 +109,18 @@
     <button class="es-volver" type="button" data-ir="tarjeta">Volver</button>
   </section>
 
-  <!-- O suporte, em todos os passos: o e-mail, com a mensagem já escrita com o
-       que ela contou (nome e e-mail tentado), e o endereço escrito, para quem
-       não tem app de e-mail. O WhatsApp saiu em 05/12/2026 (pedido do Arthur). -->
+  <!-- O suporte, em todos os passos (10/11/2026): o WhatsApp primeiro, que é o
+       que elas usam, com a mensagem já escrita com o que ela contou (nome e
+       e-mail tentado); e o e-mail escrito, para quem prefere. O número mora em
+       js/es/config.js. -->
   <div class="es-suporte">
     <p class="es-suporte-titulo">¿Prefieres hablar con una persona?</p>
-    <a class="member-button es-boton-correo" id="boton-correo" href="#">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-      <span>Escríbenos por correo</span>
+    <a class="member-button es-boton-whatsapp" id="boton-whatsapp" href="#" target="_blank" rel="noopener">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      <span>Escríbenos por WhatsApp</span>
     </a>
-    <p class="es-correo-escrito es-correo-entrar">Nuestro correo:<br><strong>soporte@pkscale.com</strong></p>
+    <p class="es-whatsapp-escrito" id="whatsapp-escrito"></p>
+    <p class="es-correo-escrito es-correo-entrar">O por correo:<br><strong>soporte@pkscale.com</strong></p>
   </div>
   <a class="member-help" href="/es-reembolso">¿Quieres pedir un reembolso?</a>
 </main>

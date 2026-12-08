@@ -3,7 +3,7 @@
 //
 // Passos: 1. o e-mail -> 2. as compras (marca uma ou várias) -> 3. pronto.
 // Sem compra achada: "Corregir mi correo" ou "Pedir mi reembolso igual".
-// Servidor fora: o e-mail do soporte@ (sem WhatsApp desde 05/12/2026).
+// Servidor fora: o caminho de sempre (WhatsApp e soporte@).
 //
 // De propósito, NÃO carrega o js/es/sesion.js: com a sessão vencida, ele
 // mandaria para a tela de entrar, e quem quer o dinheiro de volta não pode
@@ -60,7 +60,7 @@
 
   function caminoDeSiempre() {
     const texto = `Hola, quiero pedir el reembolso de mi compra de 7 Amenes de la Madrugada.${correo ? `\nCorreo de la compra: ${correo}` : ''}`;
-    $('boton-correo').href = config.escribir(texto, 'Reembolso');
+    $('boton-whatsapp').href = config.whatsapp(texto);
     mostrar('paso-error');
   }
 

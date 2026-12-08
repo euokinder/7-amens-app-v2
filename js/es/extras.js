@@ -80,9 +80,11 @@
       titulo.style.fontSize = '22px';
       const ayuda = el('a', {
         class: 'member-button',
-        href: window.AMENES_CONFIG.escribir('Hola, compré Las 3 Madrugadas de Intercesión y no aparecen en mi app.'),
+        href: window.AMENES_CONFIG.whatsapp('Hola, compré Las 3 Madrugadas de Intercesión y no aparecen en mi app.'),
         text: 'Hablar con el equipo',
       });
+      ayuda.target = '_blank';
+      ayuda.rel = 'noopener';
       ayuda.style.cssText = 'text-align:center;text-decoration:none;';
       const voltar = el('a', { class: 'member-button secondary', href: '/es', text: 'Volver al inicio' });
       voltar.style.cssText = 'text-align:center;text-decoration:none;color:var(--ink);';
