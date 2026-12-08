@@ -1156,9 +1156,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .member-button.es-boton-whatsapp { display: flex; align-items: center; justify-content: center; gap: 10px; background: transparent; border: 2px solid var(--whatsapp); color: var(--ink); text-decoration: none; }
 .es-boton-whatsapp svg { flex: none; color: oklch(0.52 0.14 152); }
 .member-login .es-whatsapp-escrito { margin-top: -4px; text-align: center; font-size: 16px; color: var(--ink-muted); }
-/* O botão do e-mail (05/12/2026, no lugar do WhatsApp): contorno dourado. */
-.member-button.es-boton-correo { display: flex; align-items: center; justify-content: center; gap: 10px; background: transparent; border: 2px solid var(--accent-strong); color: var(--ink); text-decoration: none; }
-.es-boton-correo svg { flex: none; color: var(--accent-strong); }
 /* Celular estreito (320 a 360 px): os pontos e os números cabem na linha. */
 @media (max-width: 360px) {
   .es-tarjeta-puntos { font-size: 18px; }

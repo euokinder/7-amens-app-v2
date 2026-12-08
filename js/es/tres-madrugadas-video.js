@@ -4,7 +4,7 @@
 // js/es/tres-madrugadas.js), a tela mostra "Video en preparación".
 // PROVISÓRIO: os textos em volta do vídeo (a copy é do Arthur).
 (async function () {
-  document.getElementById('ayuda-portao').href = window.AMENES_CONFIG.escribir('Hola, no puedo abrir Las 3 Madrugadas en mi app.');
+  document.getElementById('ayuda-portao').href = window.AMENES_CONFIG.whatsapp('Hola, no puedo abrir Las 3 Madrugadas en mi app.');
   const content = document.getElementById('content');
   const numero = new URLSearchParams(location.search).get('m');
   const madrugada = /^[1-3]$/.test(numero || '') ? TRES_MADRUGADAS[numero] : null;
