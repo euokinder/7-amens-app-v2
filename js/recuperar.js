@@ -111,10 +111,7 @@
     return b;
   }
 
-  // Sem o WhatsApp de suporte desde 05/12/2026 (pedido do Arthur): sem o
-  // endereço (o data-whatsapp do login.html), o botão não aparece.
   function botaoWhatsApp(rotulo = 'Falar com a gente no WhatsApp') {
-    if (!AJUDA) return null;
     const a = node('a', 'member-button secondary recuperar-acao', rotulo);
     a.href = AJUDA;
     a.target = '_blank';
@@ -183,7 +180,7 @@
 
     if (!ponte() || !window.MEMBER_API) {
       fala('Oi! Estou com dificuldade de abrir a busca agora.');
-      fala('Tente de novo daqui a pouquinho, tá bom?');
+      fala('Me chama no WhatsApp que a gente resolve seu acesso na mão, tá bom?');
       botaoWhatsApp();
       encerrar();
       return;
@@ -306,7 +303,7 @@
     if (status === 403) {
       await falaDevagar([
         'Encontrei sua compra, mas o acesso está desativado no momento.',
-        'Se você tiver outro CPF para tentar, pode digitar aqui embaixo.',
+        'Se você tiver outro CPF para tentar, pode digitar aqui embaixo. Se não, me chama no WhatsApp que a gente vê o que aconteceu.',
       ]);
       botaoWhatsApp();
       campo.focus();
@@ -316,7 +313,7 @@
     if (status === 429) {
       await falaDevagar([
         'Foram muitas tentativas seguidas, e preciso esperar um pouquinho antes de procurar de novo.',
-        'Descanse uns minutinhos e tente outra vez.',
+        'Descanse uns minutinhos e tente outra vez. Se preferir não esperar, me chama no WhatsApp.',
       ]);
       botaoWhatsApp('Prefiro falar no WhatsApp');
       return;
@@ -332,7 +329,7 @@
     // também não se encerra: o mesmo CPF pode dar certo na segunda tentativa.
     await falaDevagar([
       'Não consegui procurar agora. Pode ser a internet dando uma fraquejada.',
-      'Tente de novo em instantes.',
+      'Tente de novo em instantes, ou me chama no WhatsApp.',
     ]);
     botaoWhatsApp();
     campo.focus();
