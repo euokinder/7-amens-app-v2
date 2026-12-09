@@ -42,3 +42,8 @@
 @media (prefers-reduced-motion: reduce) {
   .missa-btn { animation: none; box-shadow: 0 8px 22px oklch(0.25 0.03 55 / 0.22); }
 }
+
+/* O display:flex de .missa-oferta acima venceria o .esconder do oferta.css
+   (este arquivo carrega depois) e o botão apareceria antes do pitch.
+   Esta linha devolve o esconder à VTurb (09/12, achado na revisão). */
+.missa-oferta.esconder { display: none; }
