@@ -1,0 +1,44 @@
+/* App em inglês (EUA): a página da aula The Holy Mass in Practice
+   (en-mass-lesson.html), 09/12/2026. O botão de compra, nas cores do app
+   (dourado do --accent, texto escuro), grande e pulsando, para conversão. */
+
+.missa-dica {
+  margin: -6px 0 14px; text-align: center;
+  color: var(--ink-muted); font-size: 15px; font-weight: 700;
+}
+
+.missa-oferta {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  max-width: 440px; margin: 26px auto 8px; padding: 0 4px;
+}
+
+.missa-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  width: 100%; min-height: 76px; padding: 14px 18px; border-radius: 18px;
+  background: var(--accent); color: var(--dark-on-accent);
+  text-align: center; text-decoration: none;
+  animation: missa-pulso 2s ease-in-out infinite;
+}
+.missa-btn:hover, .missa-btn:focus-visible { background: var(--accent-strong); color: var(--on-accent); }
+.missa-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.missa-btn-linha1 { font-size: 21px; font-weight: 800; line-height: 1.2; }
+.missa-btn-linha2 { font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .82; }
+
+/* O brilho vem só de box-shadow: não empurra a largura nem cria rolagem. */
+@keyframes missa-pulso {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.66 0.17 80 / 0.7), 0 8px 22px oklch(0.25 0.03 55 / 0.22); }
+  55% { box-shadow: 0 0 0 14px oklch(0.66 0.17 80 / 0), 0 12px 30px oklch(0.25 0.03 55 / 0.3); }
+}
+
+.missa-selos {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px;
+  margin: 0; padding: 0; list-style: none;
+  color: var(--ink); font-size: 14px; font-weight: 700;
+}
+.missa-selos li::before { content: "✓ "; color: var(--accent-strong); font-weight: 800; }
+
+.missa-legal { margin: 0; color: var(--ink-muted); font-size: 13px; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .missa-btn { animation: none; box-shadow: 0 8px 22px oklch(0.25 0.03 55 / 0.22); }
+}

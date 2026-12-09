@@ -1227,6 +1227,63 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .member-offer-cta { animation: none; box-shadow: 0 0 28px 6px oklch(0.74 0.18 80 / 0.6), 0 8px 22px oklch(0.25 0.03 55 / 0.22); }
 }
 
+/* O pop-up de AULA (09/12/2026, The Holy Mass in Practice): offer_type
+   'aula' no banco. Foto do padre com o play, selo, título forte, lista
+   numerada e o botão dourado de sempre. Quem desenha é o js/en/oferta.js. */
+.member-offer-sheet.aula-sheet { gap: 0; padding: 0; }
+.aula-capa {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 10;
+  padding: 0; border: 0; overflow: hidden; cursor: pointer; font: inherit;
+  background: oklch(0.2 0.03 50);
+}
+.aula-capa img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.aula-capa::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, oklch(0.15 0.03 50 / 0.1) 40%, oklch(0.15 0.03 50 / 0.82) 100%);
+}
+.aula-play {
+  position: absolute; z-index: 1; top: 50%; left: 50%; width: 74px; height: 74px;
+  margin: -37px 0 0 -37px; border-radius: 50%;
+  background: oklch(0.72 0.14 85 / 0.95);
+  box-shadow: 0 0 0 8px oklch(0.99 0 0 / 0.28), 0 10px 30px oklch(0.15 0.03 50 / 0.5);
+  animation: aula-play-pulse 1.8s ease-in-out infinite;
+}
+.aula-play::before {
+  content: ""; position: absolute; top: 50%; left: 53%; transform: translate(-50%, -50%);
+  border-style: solid; border-width: 14px 0 14px 23px;
+  border-color: transparent transparent transparent oklch(0.22 0.03 55);
+}
+@keyframes aula-play-pulse {
+  0%, 100% { box-shadow: 0 0 0 8px oklch(0.99 0 0 / 0.28), 0 10px 30px oklch(0.15 0.03 50 / 0.5); }
+  50% { box-shadow: 0 0 0 16px oklch(0.99 0 0 / 0.08), 0 10px 30px oklch(0.15 0.03 50 / 0.5); }
+}
+.aula-selo {
+  position: absolute; z-index: 1; top: 14px; left: 14px; padding: 6px 12px; border-radius: 99px;
+  background: oklch(0.58 0.2 27); color: #fff;
+  font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.aula-assinatura {
+  position: absolute; z-index: 1; left: 16px; bottom: 12px; display: flex; flex-direction: column;
+  text-align: left; color: #fff; line-height: 1.25;
+}
+.aula-assinatura strong { font-size: 15px; }
+.aula-assinatura span { font-size: 12px; opacity: .85; letter-spacing: .03em; }
+.aula-conteudo { display: flex; flex-direction: column; gap: 16px; padding: 22px 24px 20px; }
+.aula-sheet h2 { font-size: 26px; line-height: 1.16; }
+.aula-corpo { gap: 12px; }
+.aula-lista {
+  margin: 0; padding: 14px 16px 14px 38px; text-align: left;
+  border-radius: 16px; background: oklch(0.99 0.006 80); border: 1px solid var(--hairline);
+}
+.aula-lista li { margin: 0; padding: 4px 0; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.45; }
+.aula-lista li::marker { color: var(--accent-strong); font-weight: 800; }
+.aula-cta { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.aula-cta-icone {
+  width: 0; height: 0; border-style: solid; border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent currentColor;
+}
+@media (prefers-reduced-motion: reduce) { .aula-play { animation: none; } }
+
 /* Os extras dentro do app (07/11/2026): enquanto a voz de uma oração não
    chega, o quadro do tocador mostra este aviso no lugar dos botões. */
 .audio-card-aviso { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-muted); }

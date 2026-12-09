@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="member-checking">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Holy Mass in Practice — 7 Amens Before Dawn</title>
+<!-- App em inglês (EUA): a aula/VSL "The Holy Mass in Practice" (09/12/2026,
+     Arthur). MVP para medir o interesse da base dos EUA em entender a missa.
+     Chega-se aqui pelo pop-up de aula (supabase/en/20-missa-popup.sql), com
+     utm_campaign=missa e utm_content=v2-… ou v3-… (a versão do pop-up).
+       - VSL da VTurb vid-6b194f293e3adbcd610c6448;
+       - o botão de compra fica escondido (.esconder, a classe da VTurb) até
+         o pitch, aos 15:44 (944 s); ?previa=1 mostra na hora;
+       - checkout da KashPay: pay.setemadrugadas.com.br/checkout/checkout-1796821210773.
+         O script do fim cola as utm de origem no link (venda rastreável na
+         Utmify); sem utm, vai utm_content=sem-popup.
+     Não aparece no Google. Estilos: /css/en/oferta.css + /css/en/missa.css. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/en/app.css">
+<link rel="stylesheet" href="/css/en/oferta.css">
+<link rel="stylesheet" href="/css/en/missa.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/images/icon-180.png">
+<!-- DE ONDE ELA VEIO: a etiqueta (utm_*), guardada antes de o player da VTurb
+     carregar e mexer no endereço. Segue até o checkout. -->
+<script>
+window.ETIQUETAS_DE_ORIGEM = (function () {
+  var permitidas = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var chegaram = new URLSearchParams(location.search);
+  var guardadas = {};
+  permitidas.forEach(function (nome) {
+    var valor = (chegaram.get(nome) || '').trim();
+    if (valor && valor.length <= 80 && /^[A-Za-z0-9._-]+$/.test(valor)) guardadas[nome] = valor;
+  });
+  return guardadas;
+})();
+</script>
+</head>
+<body>
+<div id="member-gate" role="status">
+  <p>Checking your access…</p>
+  <noscript><p>Your browser has JavaScript turned off. Please turn it on to open this page.</p></noscript>
+  <a class="member-gate-help" id="ayuda-portao" href="#">Need help? Contact us</a>
+</div>
+
+<div class="app">
+
+  <div class="header">
+    <button class="oferta-fechar" type="button" aria-label="Close and go back to the home screen" onclick="location.href='/en'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="avatar"><img src="/assets/images/icon-96.png" alt="7 Amens Before Dawn" width="44" height="44"></div>
+  </div>
+
+  <div class="content">
+
+    <span class="kicker">Free lesson · The Holy Mass in Practice</span>
+
+    <div class="section-heading" style="margin-top:-8px;">
+      <div class="bar"></div>
+      <div class="heading-block">
+        <h1 class="title oferta-headline">What no one ever explained to you about the Mass</h1>
+      </div>
+    </div>
+
+    <p class="missa-dica">Turn your sound on and watch until the end.</p>
+
+    <div class="video-wrap-embed">
+      <vturb-smartplayer id="vid-6b194f293e3adbcd610c6448" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 133.33333333333331% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+      <div class="corner-mask tl"></div><div class="corner-mask tr"></div>
+      <div class="corner-mask bl"></div><div class="corner-mask br"></div>
+    </div>
+    <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/3fe9f7a6-c604-479d-b1c4-ccd47fcf7108/players/6b194f293e3adbcd610c6448/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+
+    <!-- O BOTÃO. Escondido (.esconder, a classe que a VTurb revela) até o pitch. -->
+    <section class="missa-oferta esconder" aria-label="Join The Holy Mass in Practice">
+      <a class="missa-btn" href="https://pay.setemadrugadas.com.br/checkout/checkout-1796821210773?utm_source=app-en&amp;utm_medium=app&amp;utm_campaign=missa">
+        <span class="missa-btn-linha1">Yes! I want instant access</span>
+        <span class="missa-btn-linha2">The Holy Mass in Practice</span>
+      </a>
+      <ul class="missa-selos">
+        <li>Instant access</li>
+        <li>7-day money-back guarantee</li>
+        <li>One-time payment</li>
+      </ul>
+      <p class="missa-legal">Your order is processed securely by KashPay, our payment partner.</p>
+    </section>
+
+  </div>
+
+</div>
+
+<script src="/js/en/config.js"></script>
+<script src="/js/en/sesion.js"></script>
+<script src="/js/en/rastro.js"></script>
+<script src="/js/en/rastro-telas.js"></script>
+<script src="/js/en/oferta-pagina.js"></script>
+
+<!-- O BOTÃO: a etiqueta de origem e o relógio do pitch. -->
+<script>
+(() => {
+  'use strict';
+
+  // Sem etiqueta nenhuma (digitou o endereço, veio de outro lugar), vai
+  // "sem-popup", como nos Arcanjos e no Cântico.
+  var SEM_POPUP = { utm_source: 'app-en', utm_medium: 'direto', utm_campaign: 'missa', utm_content: 'sem-popup' };
+  var etiquetas = window.ETIQUETAS_DE_ORIGEM || {};
+  if (!Object.keys(etiquetas).length) etiquetas = SEM_POPUP;
+  etiquetas = Object.assign({}, etiquetas, { utm_source: 'app-en', utm_campaign: 'missa' });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.missa-btn'), function (botao) {
+    botao.addEventListener('click', function () {
+      if (window.AMENES_RASTRO) window.AMENES_RASTRO.rastro('oferta_checkout_toque', { oferta: 'missa', nivel: etiquetas.utm_content || '' });
+    });
+    var destino;
+    try { destino = new URL(botao.href); } catch (e) { return; }
+    if (destino.protocol !== 'https:') return;
+    Object.keys(etiquetas).forEach(function (nome) { destino.searchParams.set(nome, etiquetas[nome]); });
+    botao.href = destino.href;
+  });
+
+  // O RELÓGIO DO PITCH: 15:44 (Arthur, 09/12).
+  var segundosDoPitch = 944;
+  var oferta = document.querySelector('.missa-oferta');
+  var player = document.querySelector('vturb-smartplayer');
+  var rastroDaOferta = window.AMENES_RASTRO;
+  function pitchApareceu() { if (rastroDaOferta) rastroDaOferta.uma('oferta-pitch', 'oferta_pitch', { oferta: 'missa' }); }
+  if (rastroDaOferta && player) rastroDaOferta.vturb(player, function () { rastroDaOferta.rastro('oferta_play', { oferta: 'missa' }); }, function () {});
+  var soParaConferir = new URLSearchParams(location.search).get('previa') === '1';
+
+  function descerAteOferta() {
+    var suave = !window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { oferta.scrollIntoView({ block: 'center', behavior: suave ? 'smooth' : 'auto' }); }
+    catch (e) { oferta.scrollIntoView(); }
+  }
+
+  if (!oferta) return;
+  if (soParaConferir) { oferta.classList.remove('esconder'); pitchApareceu(); return; }
+
+  var olho = setInterval(function () {
+    if (oferta.offsetHeight === 0) return;
+    clearInterval(olho);
+    pitchApareceu();
+    descerAteOferta();
+  }, 1000);
+
+  // Se a VTurb não carregar, o botão aparece mesmo assim, 2 min depois do pitch.
+  var redeDeSeguranca = setTimeout(function () {
+    if (oferta.offsetHeight === 0) oferta.classList.remove('esconder');
+  }, (segundosDoPitch + 120) * 1000);
+
+  if (player) {
+    player.addEventListener('player:ready', function () {
+      if (typeof player.displayHiddenElements === 'function') {
+        player.displayHiddenElements(segundosDoPitch, ['.esconder'], { persist: true });
+        clearTimeout(redeDeSeguranca);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

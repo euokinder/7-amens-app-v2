@@ -80,7 +80,49 @@
       dialog.remove();
     });
 
-    hoja.append(eyebrow, titulo, copy, cta, cerrar);
+    if (dialog.dataset.offerType === 'aula') {
+      // O DESENHO DE AULA (09/12/2026, The Holy Mass in Practice): a foto do
+      // padre com o play em cima, o selo "Free lesson" e o corpo com lista.
+      // Tocar na foto conta como tocar no botão.
+      const capa = el('button', 'aula-capa');
+      capa.type = 'button';
+      capa.setAttribute('aria-label', oferta.cta_label || 'Watch the lesson');
+      const foto = el('img');
+      foto.src = '/assets/images/missa/padre-aula.jpg';
+      foto.alt = '';
+      foto.width = 720;
+      foto.height = 450;
+      const play = el('span', 'aula-play');
+      play.setAttribute('aria-hidden', 'true');
+      const selo = el('span', 'aula-selo', chamadas[0] || 'Free lesson');
+      const assinatura = el('span', 'aula-assinatura');
+      assinatura.append(el('strong', '', 'Fr. Lorenzo Conti'), el('span', '', 'Doctor of Theology · Rome'));
+      capa.append(foto, play, selo, assinatura);
+      capa.addEventListener('click', () => cta.click());
+
+      const corpo = el('div', 'member-offer-copy aula-corpo');
+      let lista = null;
+      paragrafos.forEach((linha, indice) => {
+        const item = linha.match(/^(\d+)[.)]\s*(.+)$/);
+        if (item) {
+          if (!lista) { lista = el('ol', 'aula-lista'); corpo.append(lista); }
+          lista.append(el('li', '', item[2]));
+          return;
+        }
+        lista = null;
+        corpo.append(el('p', indice === paragrafos.length - 1 && paragrafos.length > 1 ? 'member-offer-lead' : '', linha));
+      });
+      cta.classList.add('aula-cta');
+      const texto = cta.textContent;
+      cta.textContent = '';
+      cta.append(el('span', 'aula-cta-icone'), el('span', '', texto));
+      const conteudo = el('div', 'aula-conteudo');
+      conteudo.append(titulo, corpo, cta, cerrar);
+      hoja.classList.add('aula-sheet');
+      hoja.append(capa, conteudo);
+    } else {
+      hoja.append(eyebrow, titulo, copy, cta, cerrar);
+    }
     dialog.append(hoja);
     document.body.append(dialog);
     dialog.showModal();
